@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Tables</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+
+        .input-container {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        input, button {
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        #result {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .table-block {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+            padding: 15px;
+            width: 150px;
+            transition: 0.3s;
+        }
+
+        .table-block p {
+            margin: 4px 0;
+            padding: 4px;
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        /* Odd rows light blue, even rows light green */
+        .table-block p:nth-child(odd) {
+            background: #e0f7fa;
+        }
+
+        .table-block p:nth-child(even) {
+            background: #e8f5e9;
+        }
+
+        /* Responsive CSS */
+        @media (max-width: 600px) {
+            .table-block {
+                width: 100%;
+            }
+            input, button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .input-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Enter Your Table Number</h2>
+    <div class="input-container">
+        <input type="number" id="tableInput" placeholder="Enter a number">
+        <button onclick="generateTable()">Generate Table</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        function generateTable() {
+            let userInput = parseInt(document.getElementById('tableInput').value);
+            if(isNaN(userInput)) {
+                alert("Please enter a valid number!");
+                return;
+            }
+
+            let result = document.getElementById('result');
+
+            let tableBlock = document.createElement("div");
+            tableBlock.className = "table-block";
+
+            for(let i = 1; i <= 10; i++) {
+                let p = document.createElement("p");
+                p.textContent = userInput + " x " + i + " = " + (userInput * i);
+                tableBlock.appendChild(p);
+            }
+
+            result.appendChild(tableBlock);
+        }
+    </script>
+</body>
+</html>
